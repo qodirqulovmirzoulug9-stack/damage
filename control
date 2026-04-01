@@ -1,0 +1,8 @@
+Package: com.yourname.pubguron
+Name: PubgUronMod
+Depends: mobilesubstrate
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: PUBG 4.3.0 Damage Boost Dylib
+Author: YourName
+Section: Tweaks
