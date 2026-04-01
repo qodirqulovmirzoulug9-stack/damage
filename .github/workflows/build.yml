@@ -5,18 +5,24 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4 # v3 dan v4 ga o'zgartirildi
+        uses: actions/checkout@v4
 
-      - name: Setup Theos
+      - name: Setup Theos and Dependencies
         run: |
+          # Theos o'rnatish
           git clone --recursive https://github.com/theos/theos.git ~/theos
           echo "THEOS=~/theos" >> $GITHUB_ENV
-
+          
+          # ldid o'rnatish (Imzolash uchun shart)
+          brew install ldid
+          
       - name: Build Dylib
-        run: make package
-
+        run: |
+          export THEOS=~/theos
+          make package FINALPACKAGE=1
+          
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4 # v3 dan v4 ga o'zgartirildi
+        uses: actions/upload-artifact@v4
         with:
           name: PubgUronFayli
-          path: obj/*.dylib
+          path: .theos/obj/*.dylib
