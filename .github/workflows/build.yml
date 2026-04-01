@@ -4,15 +4,19 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout Repository
+        uses: actions/checkout@v4 # v3 dan v4 ga o'zgartirildi
+
       - name: Setup Theos
         run: |
           git clone --recursive https://github.com/theos/theos.git ~/theos
           echo "THEOS=~/theos" >> $GITHUB_ENV
-      - name: Build
+
+      - name: Build Dylib
         run: make package
+
       - name: Upload Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4 # v3 dan v4 ga o'zgartirildi
         with:
           name: PubgUronFayli
           path: obj/*.dylib
